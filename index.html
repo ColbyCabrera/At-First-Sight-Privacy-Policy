@@ -135,21 +135,12 @@
       letter-spacing: 0.04em;
     }
 
-    /* Clean Editorial Tab Navigation */
     nav.doc-nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      gap: 0.5rem;
       border-bottom: 1px solid var(--border);
       margin-bottom: var(--space-lg);
       padding-bottom: 0;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .tab-group {
-      display: flex;
-      gap: 0.5rem;
     }
 
     .tab-btn {
@@ -175,23 +166,6 @@
       color: var(--accent);
       border-bottom-color: var(--accent);
       font-weight: 600;
-    }
-
-    .support-link-pill {
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      text-decoration: none;
-      padding: 0.4rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      transition: all 0.15s ease;
-    }
-
-    .support-link-pill:hover {
-      background-color: var(--bg-panel);
-      color: var(--ink);
-      border-color: var(--ink-muted);
     }
 
     /* Document Panel */
@@ -358,19 +332,13 @@
     </header>
 
     <!-- Document Tabs Navigation -->
-    <nav class="doc-nav" aria-label="Document selection">
-      <div class="tab-group" role="tablist">
-        <button id="tab-privacy" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-privacy" onclick="switchDoc('privacy')">
-          Privacy Policy
-        </button>
-        <button id="tab-terms" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-terms" onclick="switchDoc('terms')">
-          Terms of Service
-        </button>
-      </div>
-
-      <a href="https://colbycabrera.github.io/sight-reading-trainer-support/" class="support-link-pill">
-        Support & FAQ &rarr;
-      </a>
+    <nav class="doc-nav" aria-label="Document selection" role="tablist">
+      <button id="tab-privacy" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-privacy" onclick="switchDoc('privacy')">
+        Privacy Policy
+      </button>
+      <button id="tab-terms" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-terms" onclick="switchDoc('terms')">
+        Terms of Service
+      </button>
     </nav>
 
     <!-- PRIVACY POLICY PANEL -->
