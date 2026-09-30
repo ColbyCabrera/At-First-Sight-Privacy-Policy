@@ -106,5 +106,5 @@ If you have questions or feedback regarding this Privacy Policy, please contact 
 
 - **Publisher/Developer:** LunaWorks (Colby Cabrera)
 - **Support Email:** [colbycabrera.wd@gmail.com](mailto:colbycabrera.wd@gmail.com)
-- **Project Page:** [https://colbycabrera.github.io/sight-reading-trainer-app](https://colbycabrera.github.io/sight-reading-trainer-app)
+- **Support & FAQ:** [https://colbycabrera.github.io/sight-reading-trainer-support/](https://colbycabrera.github.io/sight-reading-trainer-support/)
 - **Privacy Policy Repository:** [https://github.com/ColbyCabrera/At-First-Sight-Privacy-Policy](https://github.com/ColbyCabrera/At-First-Sight-Privacy-Policy)

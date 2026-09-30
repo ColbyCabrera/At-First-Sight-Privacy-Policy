@@ -80,4 +80,4 @@ We reserve the right, at our sole discretion, to modify or replace these Terms a
 If you have any questions or feedback regarding these Terms, please contact us:
 * **Developer/Publisher:** LunaWorks (Colby Cabrera)
 * **Support Email:** colbycabrera.wd@gmail.com
-* **Project Page:** https://colbycabrera.github.io/sight-reading-trainer-app
+* **Support & FAQ:** https://colbycabrera.github.io/sight-reading-trainer-support/
