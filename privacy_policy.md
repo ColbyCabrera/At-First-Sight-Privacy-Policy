@@ -1,6 +1,6 @@
 # Privacy Policy for At First Sight
 
-**Effective Date:** August 13, 2026  
+**Effective Date:** December 22, 2026  
 **Publisher:** LunaWorks (Colby Cabrera)  
 
 Welcome to **At First Sight**, a sight-reading trainer mobile application. This Privacy Policy describes how we handle information in connection with your use of the At First Sight application on Android and iOS.
@@ -19,9 +19,9 @@ At First Sight is built with an offline-first design:
 
 ## 2. Local Application Data (On-Device Storage)
 
-To provide settings persistence and progress tracking, At First Sight saves specific application data locally on your device. This data is stored using native platform key-value storage mechanisms:
-- **Android:** `SharedPreferences` (within `daily_limit_prefs`, `practice_stats_prefs`, `theme_prefs`, and `analytics_prefs`)
-- **iOS:** `NSUserDefaults`
+To provide settings persistence and progress tracking, At First Sight saves specific application data locally on your device. This data is stored using native platform storage mechanisms:
+- **Android:** `SharedPreferences` and Jetpack DataStore files in the app's private storage
+- **iOS:** `NSUserDefaults` and DataStore files in the app's private storage
 - **JVM/Desktop:** `java.util.prefs.Preferences`
 
 The specific data stored locally includes:
@@ -39,11 +39,25 @@ Used to record and display your sight-reading training progress and achievements
 - **Sum of Difficulties:** Integer used to compute average difficulty levels.
 - **Recent Activities Log:** Serialized JSON list of recent practice records (sheet parameters and completion status).
 
-### 2.3. App & Analytics Preferences
+### 2.3. Presets & Learning Progress
+Used to restore your practice setup and learning progress between sessions.
+- **Saved Presets & Trainer Settings:** Your saved practice setups and most recent trainer options.
+- **Lesson Progress:** The lessons you have started or completed.
+- **Practice History & Recent Exercises:** Records of past practice and recently generated exercises.
+
+### 2.4. App & Analytics Preferences
 - **Theme Mode:** Chosen visual theme (System Default, Light Mode, or Dark Mode).
 - **Analytics Collection Toggle:** Boolean flag recording your preference for enabling or disabling telemetry.
+- **Practice Reminder Settings:** Whether reminders are enabled, and the time you chose.
 
-> **External Data Transfer Disclaimer:** None of the local settings, limits, or practice statistics listed above are transmitted to external servers. This data remains strictly sandboxed on your local device.
+> **No Developer Servers:** We do not send the local data listed above to our own servers, and we cannot access it. Your device's own backup feature may copy some of it, as described in Section 2.5. Optional usage analytics are described separately in Section 4.2.
+
+### 2.5. Device Backup & Transfer
+At First Sight supports the standard backup and device-transfer features built into Android and iOS. These are provided by your operating system and controlled by your device settings, not by us.
+- **Android:** If backup is turned on, Android may save your presets, trainer settings, theme, practice statistics, practice history, lesson progress, and recent exercises to your Google account, and may copy them to a new phone during setup. Daily limit counters, reminder settings, and your analytics preference are not included. See [Google's Android backup help](https://support.google.com/android/answer/2819582).
+- **iOS:** If iCloud Backup or a computer backup is turned on, your device backup may include the app's local data.
+
+Backups are stored by Google or Apple under your account and are subject to their privacy policies. We do not receive them and cannot access them. You can turn backup off in your device settings.
 
 ---
 
@@ -53,16 +67,20 @@ At First Sight requests specific Android device permissions to operate:
 
 ### 3.1. Internet Access (`android.permission.INTERNET`)
 Required for external network communication:
-- **Sheet Music Rendering:** The app uses an embedded WebView to render sheet music. This WebView retrieves the open-source OpenSheetMusicDisplay JavaScript library from a public Content Delivery Network (CDN) (`https://cdn.jsdelivr.net/npm/opensheetmusicdisplay`) at runtime.
 - **Subscription Verification:** Communicates with RevenueCat's secure servers (`api.revenuecat.com`) to check subscription status and verify entitlements.
 - **Usage Telemetry:** Sends optional anonymized analytics events to Firebase Analytics (if enabled).
+- **Offer Notifications (Android):** Connects to Firebase Cloud Messaging to receive occasional offers (see Section 4.3).
 
 ### 3.2. Network State & Wake Lock (`android.permission.ACCESS_NETWORK_STATE`, `android.permission.WAKE_LOCK`)
-- **Network Check:** Used to verify network availability before attempting subscription or CDN requests to prevent unnecessary battery drain.
+- **Network Check:** Verifies network availability before attempting network requests such as subscription checks.
 - **Background Dispatch:** Ensures system wake lock for brief background dispatching of analytics batches.
 
 ### 3.3. Vibration Controls (`android.permission.VIBRATE`)
 - **Haptic Feedback:** Interacts with the device's haptic feedback engine (via `pulsar-kmp`) to provide subtle tactile responses when selecting difficulty levels, adjusting key signatures, or pressing UI controls.
+
+### 3.4. Notifications (`android.permission.POST_NOTIFICATIONS`, `android.permission.RECEIVE_BOOT_COMPLETED`)
+- **Practice Reminders:** Optional reminders scheduled locally on your device. On Android, `RECEIVE_BOOT_COMPLETED` restores them after a restart.
+- **Offers (Android):** Used to display occasional offers for At First Sight Pro. You can turn notifications off at any time in your device settings.
 
 ---
 
@@ -74,9 +92,14 @@ We integrate the RevenueCat SDK to manage in-app subscriptions for **At First Si
 - **Payment Processing:** All financial transactions, billing details, and credit card processing are handled securely by Google Play Store (Android) or Apple App Store (iOS). We never collect or store payment card details.
 
 ### 4.2. Firebase Analytics (Optional Telemetry)
-On Android, we use Google Firebase Analytics to collect anonymized telemetry (e.g., screens viewed, practice sessions completed, feature usage).
+On Android and iOS, we use Google Firebase Analytics to collect anonymized telemetry (e.g., screens viewed, practice sessions completed, feature usage).
 - **No Advertising Tracking:** Advertising ID collection (`com.google.android.gms.permission.AD_ID`) is explicitly disabled in our manifest and build configuration.
 - **Opt-Out Control:** Analytics collection is optional. You can turn telemetry on or off at any time in **App Settings**.
+
+### 4.3. Firebase Cloud Messaging (Android Offer Notifications)
+On Android devices with Google Play services, we use Firebase Cloud Messaging to deliver occasional offers to free-tier users.
+- **Data Transmitted:** Firebase assigns the app installation an identifier so that messages can be delivered. Free-tier installations are subscribed to a general offers topic, and Pro installations are unsubscribed from it.
+- **No Practice Data:** We do not use your presets, practice statistics, or lesson progress to target these messages.
 
 ---
 
@@ -88,9 +111,9 @@ Because At First Sight does not collect or transmit personal identifiers or pers
 
 ## 6. Data Retention & Deletion
 
-All application data (practice statistics, streak counts, and local settings) is stored exclusively on your device. We do not host or back up this data on external servers.
+Application data is stored on your device and, if you have device backup turned on, may also be held in your personal Google or Apple backup (see Section 2.5). We do not host or have access to this data.
 
-You can permanently delete all local application data at any time by uninstalling the application or clearing the application data/cache in your device settings.
+You can delete the copy on your device at any time by uninstalling the application or clearing its data in your device settings. A backup copy may remain after that, and may be restored if you reinstall the app. You can manage or delete backups in your Google or Apple account settings.
 
 ---
 
