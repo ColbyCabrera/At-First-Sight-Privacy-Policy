@@ -99,7 +99,6 @@ On Android and iOS, we use Google Firebase Analytics to collect anonymized telem
 ### 4.3. Firebase Cloud Messaging (Android Offer Notifications)
 On Android devices with Google Play services, we use Firebase Cloud Messaging to deliver occasional offers to free-tier users.
 - **Data Transmitted:** Firebase assigns the app installation an identifier so that messages can be delivered. Free-tier installations are subscribed to a general offers topic, and Pro installations are unsubscribed from it.
-- **No Practice Data:** We do not use your presets, practice statistics, or lesson progress to target these messages.
 
 ---
 
