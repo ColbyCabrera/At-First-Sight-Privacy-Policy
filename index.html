@@ -344,7 +344,7 @@
     <!-- PRIVACY POLICY PANEL -->
     <article id="panel-privacy" class="doc-panel active" role="tabpanel" aria-labelledby="tab-privacy">
       <div class="doc-meta-bar">
-        Effective Date: August 13, 2026 · Publisher: LunaWorks (Colby Cabrera)
+        Effective Date: December 22, 2026 · Publisher: LunaWorks (Colby Cabrera)
       </div>
 
       <p>
@@ -363,11 +363,11 @@
 
       <h2 class="section-heading">2. Local Application Data (On-Device Storage)</h2>
       <p>
-        To provide settings persistence and progress tracking, At First Sight saves specific application data locally on your device. This data is stored using native platform key-value storage mechanisms:
+        To provide settings persistence and progress tracking, At First Sight saves specific application data locally on your device. This data is stored using native platform storage mechanisms:
       </p>
       <ul class="editorial-list">
-        <li><strong>Android:</strong> <code>SharedPreferences</code> (within <code>daily_limit_prefs</code>, <code>practice_stats_prefs</code>, <code>theme_prefs</code>, and <code>analytics_prefs</code>)</li>
-        <li><strong>iOS / iPadOS:</strong> <code>NSUserDefaults</code></li>
+        <li><strong>Android:</strong> <code>SharedPreferences</code> and Jetpack DataStore files in the app's private storage</li>
+        <li><strong>iOS / iPadOS:</strong> <code>NSUserDefaults</code> and DataStore files in the app's private storage</li>
         <li><strong>JVM / Desktop:</strong> <code>java.util.prefs.Preferences</code></li>
       </ul>
 
@@ -390,15 +390,32 @@
         <li><strong>Recent Activities Log:</strong> Serialized JSON list of recent practice records (sheet parameters and completion status).</li>
       </ul>
 
-      <h3 class="subsection-heading">2.3. App & Analytics Preferences</h3>
+      <h3 class="subsection-heading">2.3. Presets & Learning Progress</h3>
+      <p>Used to restore your practice setup and learning progress between sessions.</p>
+      <ul class="editorial-list">
+        <li><strong>Saved Presets & Trainer Settings:</strong> Your saved practice setups and most recent trainer options.</li>
+        <li><strong>Lesson Progress:</strong> The lessons you have started or completed.</li>
+        <li><strong>Practice History & Recent Exercises:</strong> Records of past practice and recently generated exercises.</li>
+      </ul>
+
+      <h3 class="subsection-heading">2.4. App & Analytics Preferences</h3>
       <ul class="editorial-list">
         <li><strong>Theme Mode:</strong> Chosen visual theme (System Default, Light Mode, or Dark Mode).</li>
         <li><strong>Analytics Collection Toggle:</strong> Boolean flag recording your preference for enabling or disabling telemetry.</li>
+        <li><strong>Practice Reminder Settings:</strong> Whether reminders are enabled, and the time you chose.</li>
       </ul>
 
       <div class="callout-box">
-        <p><strong>External Data Transfer Disclaimer:</strong> None of the local settings, limits, or practice statistics listed above are transmitted to external servers. This data remains strictly sandboxed on your local device.</p>
+        <p><strong>No Developer Servers:</strong> We do not send the local data listed above to our own servers, and we cannot access it. Your device's own backup feature may copy some of it, as described in Section 2.5. Optional usage analytics are described separately in Section 4.2.</p>
       </div>
+
+      <h3 class="subsection-heading">2.5. Device Backup & Transfer</h3>
+      <p>At First Sight supports the standard backup and device-transfer features built into Android and iOS. These are provided by your operating system and controlled by your device settings, not by us.</p>
+      <ul class="editorial-list">
+        <li><strong>Android:</strong> If backup is turned on, Android may save your presets, trainer settings, theme, practice statistics, practice history, lesson progress, and recent exercises to your Google account, and may copy them to a new phone during setup. Daily limit counters, reminder settings, and your analytics preference are not included. See <a href="https://support.google.com/android/answer/2819582" class="link">Google's Android backup help</a>.</li>
+        <li><strong>iOS / iPadOS:</strong> If iCloud Backup or a computer backup is turned on, your device backup may include the app's local data.</li>
+      </ul>
+      <p>Backups are stored by Google or Apple under your account and are subject to their privacy policies. We do not receive them and cannot access them. You can turn backup off in your device settings.</p>
 
       <h2 class="section-heading">3. Permissions Requested & Purpose</h2>
       <p>At First Sight requests specific platform permissions to operate:</p>
@@ -406,20 +423,26 @@
       <h3 class="subsection-heading">3.1. Internet Access (<code>android.permission.INTERNET</code>)</h3>
       <p>Required for external network communication:</p>
       <ul class="editorial-list">
-        <li><strong>Sheet Music Rendering:</strong> The app uses an embedded WebView to render sheet music. This WebView retrieves the open-source OpenSheetMusicDisplay JavaScript library from a public Content Delivery Network (CDN) (<code>https://cdn.jsdelivr.net/npm/opensheetmusicdisplay</code>) at runtime.</li>
         <li><strong>Subscription Verification:</strong> Communicates with RevenueCat's secure servers (<code>api.revenuecat.com</code>) to check subscription status and verify entitlements.</li>
         <li><strong>Usage Telemetry:</strong> Sends optional anonymized analytics events to Firebase Analytics (if enabled).</li>
+        <li><strong>Offer Notifications (Android):</strong> Connects to Firebase Cloud Messaging to receive occasional offers (see Section 4.3).</li>
       </ul>
 
       <h3 class="subsection-heading">3.2. Network State & Wake Lock (<code>android.permission.ACCESS_NETWORK_STATE</code>, <code>android.permission.WAKE_LOCK</code>)</h3>
       <ul class="editorial-list">
-        <li><strong>Network Check:</strong> Verifies network availability before attempting subscription or CDN requests to prevent unnecessary battery drain.</li>
+        <li><strong>Network Check:</strong> Verifies network availability before attempting network requests such as subscription checks.</li>
         <li><strong>Background Dispatch:</strong> Ensures system wake lock for brief background dispatching of batch telemetry events.</li>
       </ul>
 
       <h3 class="subsection-heading">3.3. Vibration Controls (<code>android.permission.VIBRATE</code>)</h3>
       <ul class="editorial-list">
         <li><strong>Haptic Feedback:</strong> Interacts with the device's haptic engine (via <code>pulsar-kmp</code>) to provide subtle tactile responses when selecting difficulty levels, adjusting key signatures, or pressing UI controls.</li>
+      </ul>
+
+      <h3 class="subsection-heading">3.4. Notifications (<code>android.permission.POST_NOTIFICATIONS</code>, <code>android.permission.RECEIVE_BOOT_COMPLETED</code>)</h3>
+      <ul class="editorial-list">
+        <li><strong>Practice Reminders:</strong> Optional reminders scheduled locally on your device. On Android, <code>RECEIVE_BOOT_COMPLETED</code> restores them after a restart.</li>
+        <li><strong>Offers (Android):</strong> Used to display occasional offers for At First Sight Pro. You can turn notifications off at any time in your device settings.</li>
       </ul>
 
       <h2 class="section-heading">4. Third-Party Services & Analytics</h2>
@@ -432,10 +455,17 @@
       </ul>
 
       <h3 class="subsection-heading">4.2. Firebase Analytics (Optional Telemetry)</h3>
-      <p>On Android, we use Google Firebase Analytics to collect anonymized telemetry (e.g., screens viewed, practice sessions completed, feature usage).</p>
+      <p>On Android and iOS, we use Google Firebase Analytics to collect anonymized telemetry (e.g., screens viewed, practice sessions completed, feature usage).</p>
       <ul class="editorial-list">
         <li><strong>No Advertising Tracking:</strong> Advertising ID collection (<code>com.google.android.gms.permission.AD_ID</code>) is explicitly disabled in our manifest and build configuration.</li>
         <li><strong>Opt-Out Control:</strong> Telemetry collection is optional. You can turn telemetry on or off at any time in <strong>App Settings</strong>.</li>
+      </ul>
+
+      <h3 class="subsection-heading">4.3. Firebase Cloud Messaging (Android Offer Notifications)</h3>
+      <p>On Android devices with Google Play services, we use Firebase Cloud Messaging to deliver occasional offers to free-tier users.</p>
+      <ul class="editorial-list">
+        <li><strong>Data Transmitted:</strong> Firebase assigns the app installation an identifier so that messages can be delivered. Free-tier installations are subscribed to a general offers topic, and Pro installations are unsubscribed from it.</li>
+        <li><strong>No Practice Data:</strong> We do not use your presets, practice statistics, or lesson progress to target these messages.</li>
       </ul>
 
       <h2 class="section-heading">5. Children's Privacy</h2>
@@ -445,10 +475,10 @@
 
       <h2 class="section-heading">6. Data Retention & Deletion</h2>
       <p>
-        All application data (practice statistics, streak counts, and local settings) is stored exclusively on your device. We do not host or back up this data on external servers.
+        Application data is stored on your device and, if you have device backup turned on, may also be held in your personal Google or Apple backup (see Section 2.5). We do not host or have access to this data.
       </p>
       <p>
-        You can permanently delete all local application data at any time by uninstalling the application or clearing the application data/cache in your device settings.
+        You can delete the copy on your device at any time by uninstalling the application or clearing its data in your device settings. A backup copy may remain after that, and may be restored if you reinstall the app. You can manage or delete backups in your Google or Apple account settings.
       </p>
 
       <h2 class="section-heading">7. Changes to This Privacy Policy</h2>
@@ -467,7 +497,7 @@
     <!-- TERMS OF SERVICE PANEL -->
     <article id="panel-terms" class="doc-panel" role="tabpanel" aria-labelledby="tab-terms">
       <div class="doc-meta-bar">
-        Effective Date: June 28, 2026 · Publisher: LunaWorks (Colby Cabrera)
+        Effective Date: December 22, 2026 · Publisher: LunaWorks (Colby Cabrera)
       </div>
 
       <p>
@@ -517,12 +547,12 @@
 
       <h3 class="subsection-heading">4.1. Offline-First Storage</h3>
       <p>
-        At First Sight stores your practice statistics, streak counts, and application settings locally on your device. We do not maintain external cloud-based backups of this progress data. If you uninstall the application, delete application storage, or clear your device cache, your progress data will be permanently deleted and cannot be recovered.
+        At First Sight stores your practice statistics, streak counts, saved presets, and application settings locally on your device. We do not maintain our own backups of this data. If you uninstall the application or clear its data, your progress may be permanently lost unless it can be restored from your device's Google or Apple backup. We do not control those backups and cannot guarantee that they will be available or complete.
       </p>
 
-      <h3 class="subsection-heading">4.2. Network Dependency for Notation Rendering</h3>
+      <h3 class="subsection-heading">4.2. Network Connectivity</h3>
       <p>
-        Sheet music notation rendering within the application requires active internet connectivity to fetch the necessary OpenSheetMusicDisplay library from a Content Delivery Network (CDN). If you are using the app offline, sheet music generation and rendering may fail to load correctly.
+        Sheet music notation is rendered on your device and does not require internet connectivity. Some features, such as purchasing or verifying a subscription, do require a connection.
       </p>
 
       <h2 class="section-heading">5. Disclaimer of Warranties</h2>

@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Effective Date:** June 28, 2026
+**Effective Date:** December 22, 2026
 
 Please read these Terms of Service ("Terms") carefully before using the **At First Sight** mobile application. 
 
@@ -44,10 +44,10 @@ At First Sight offers a premium upgrade option under the entitlement **"At First
 ## 4. Local Data & Service Disclaimers
 
 ### 4.1. Offline-First Storage
-At First Sight stores your practice statistics, streak counts, and application settings locally on your device. We do not maintain external cloud-based backups of this progress data. If you uninstall the application, delete application storage, or clear your device cache, your progress data will be permanently deleted and cannot be recovered.
+At First Sight stores your practice statistics, streak counts, saved presets, and application settings locally on your device. We do not maintain our own backups of this data. If you uninstall the application or clear its data, your progress may be permanently lost unless it can be restored from your device's Google or Apple backup. We do not control those backups and cannot guarantee that they will be available or complete.
 
-### 4.2. Network Dependency for Notation Rendering
-Sheet music notation rendering within the application requires active internet connectivity to fetch the necessary OpenSheetMusicDisplay library from a Content Delivery Network (CDN). If you are using the app offline, sheet music generation and rendering may fail to load correctly.
+### 4.2. Network Connectivity
+Sheet music notation is rendered on your device and does not require internet connectivity. Some features, such as purchasing or verifying a subscription, do require a connection.
 
 ---
 
