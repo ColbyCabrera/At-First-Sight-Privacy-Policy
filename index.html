@@ -344,7 +344,7 @@
     <!-- PRIVACY POLICY PANEL -->
     <article id="panel-privacy" class="doc-panel active" role="tabpanel" aria-labelledby="tab-privacy">
       <div class="doc-meta-bar">
-        Effective Date: December 22, 2026 · Publisher: LunaWorks (Colby Cabrera)
+        Effective Date: December 25, 2026 · Publisher: LunaWorks (Colby Cabrera)
       </div>
 
       <p>
@@ -465,6 +465,13 @@
       <p>On Android devices with Google Play services, we use Firebase Cloud Messaging to deliver occasional offers to free-tier users.</p>
       <ul class="editorial-list">
         <li><strong>Data Transmitted:</strong> Firebase assigns the app installation an identifier so that messages can be delivered. Free-tier installations are subscribed to a general offers topic, and Pro installations are unsubscribed from it.</li>
+      </ul>
+
+      <h3 class="subsection-heading">4.4. Meta Ads Attribution (iOS)</h3>
+      <p>On iOS, we use the Meta (Facebook) SDK and Meta Conversions API (via RevenueCat) to measure the effectiveness of our own App Store advertising campaigns using aggregated, privacy-preserving signals (Apple's SKAdNetwork and Meta's Aggregated Event Measurement).</p>
+      <ul class="editorial-list">
+        <li><strong>Data Transmitted:</strong> App install/activation events, anonymized app user identifiers, and subscription or purchase events (such as trial starts, subscriptions, and lifetime purchases) forwarded via RevenueCat.</li>
+        <li><strong>No Cross-App Tracking:</strong> We do not request Apple's App Tracking Transparency (ATT) permission or collect the iOS advertising identifier (<code>IDFA</code>), and advertiser tracking is disabled in the Meta SDK (<code>isAdvertiserTrackingEnabled = false</code>).</li>
       </ul>
 
       <h2 class="section-heading">5. Children's Privacy</h2>
