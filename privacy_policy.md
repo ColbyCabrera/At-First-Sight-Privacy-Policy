@@ -1,6 +1,6 @@
 # Privacy Policy for At First Sight
 
-**Effective Date:** December 22, 2026  
+**Effective Date:** December 25, 2026  
 **Publisher:** LunaWorks (Colby Cabrera)  
 
 Welcome to **At First Sight**, a sight-reading trainer mobile application. This Privacy Policy describes how we handle information in connection with your use of the At First Sight application on Android and iOS.
@@ -99,6 +99,11 @@ On Android and iOS, we use Google Firebase Analytics to collect anonymized telem
 ### 4.3. Firebase Cloud Messaging (Android Offer Notifications)
 On Android devices with Google Play services, we use Firebase Cloud Messaging to deliver occasional offers to free-tier users.
 - **Data Transmitted:** Firebase assigns the app installation an identifier so that messages can be delivered. Free-tier installations are subscribed to a general offers topic, and Pro installations are unsubscribed from it.
+
+### 4.4. Meta Ads Attribution (iOS)
+On iOS, we use the Meta (Facebook) SDK and Meta Conversions API (via RevenueCat) to measure the effectiveness of our own App Store advertising campaigns using aggregated, privacy-preserving signals (Apple's SKAdNetwork and Meta's Aggregated Event Measurement).
+- **Data Transmitted:** App install/activation events, anonymized app user identifiers, and subscription or purchase events (such as trial starts, subscriptions, and lifetime purchases) forwarded via RevenueCat.
+- **No Cross-App Tracking:** We do not request Apple's App Tracking Transparency (ATT) permission or collect the iOS advertising identifier (`IDFA`), and advertiser tracking is disabled in the Meta SDK (`isAdvertiserTrackingEnabled = false`).
 
 ---
 
